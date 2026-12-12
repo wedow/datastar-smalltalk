@@ -272,6 +272,67 @@ testPatchElementsUnicode
   self assert: actual = expected!
 Annotation key: 'category' value: 'tests'!
 DatastarTest method!
+testPatchElementsViewTransitionSelector
+  | actual expected |
+  actual := Datastar streamContents: [ :ds |
+  	ds patchElements: '<div id="feed"><span>1</span></div>' options: (Dictionary new
+  		at: #selector put: '#feed';
+  		at: #mode put: #inner;
+  		at: #useViewTransition put: true;
+  		at: #viewTransitionSelector put: '#main';
+  		at: #namespace put: #svg;
+  		yourself) ].
+  expected := self sseFrame: #(
+  	'event: datastar-patch-elements'
+  	'data: selector #feed'
+  	'data: mode inner'
+  	'data: useViewTransition true'
+  	'data: viewTransitionSelector #main'
+  	'data: namespace svg'
+  	'data: elements <div id="feed"><span>1</span></div>').
+  self assert: actual = expected.
+
+  actual := Datastar streamContents: [ :ds |
+  	ds patchElements: '<div>Merge</div>' options: (Dictionary new
+  		at: #useViewTransition put: false;
+  		at: #viewTransitionSelector put: '#main';
+  		yourself) ].
+  expected := self sseFrame: #(
+  	'event: datastar-patch-elements'
+  	'data: elements <div>Merge</div>').
+  self assert: actual = expected.
+
+  actual := Datastar streamContents: [ :ds |
+  	ds patchElements: '<div>Merge</div>' options: (Dictionary new
+  		at: #viewTransitionSelector put: '#main';
+  		yourself) ].
+  self assert: actual = expected.
+
+  actual := Datastar streamContents: [ :ds |
+  	ds patchElements: '<div>Merge</div>' options: (Dictionary new
+  		at: #useViewTransition put: true;
+  		at: #viewTransitionSelector put: '';
+  		yourself) ].
+  expected := self sseFrame: #(
+  	'event: datastar-patch-elements'
+  	'data: useViewTransition true'
+  	'data: elements <div>Merge</div>').
+  self assert: actual = expected.
+
+  actual := Datastar streamContents: [ :ds |
+  	ds removeElements: '#target' options: (Dictionary new
+  		at: #useViewTransition put: true;
+  		at: #viewTransitionSelector put: '#main';
+  		yourself) ].
+  expected := self sseFrame: #(
+  	'event: datastar-patch-elements'
+  	'data: selector #target'
+  	'data: mode remove'
+  	'data: useViewTransition true'
+  	'data: viewTransitionSelector #main').
+  self assert: actual = expected!
+Annotation key: 'category' value: 'tests'!
+DatastarTest method!
 testPatchElementsZeroRetryDuration
   | actual expected |
   actual := Datastar streamContents: [ :ds |
@@ -470,6 +531,8 @@ testRejectsNewlineInjectionInFields
   	self should: [
   		ds patchElements: '<div/>' options: (Dictionary new at: #selector put: '#a' , eol , 'data: mode remove'; yourself) ] raise: Error.
   	self should: [
+  		ds patchElements: '<div/>' options: (Dictionary new at: #useViewTransition put: true; at: #viewTransitionSelector put: '#main' , eol , 'data: mode remove'; yourself) ] raise: Error.
+  	self should: [
   		ds patchElements: '<div/>' mode: 'outer' , eol , 'injected' ] raise: Error.
   	self should: [
   		ds patchElements: '<div/>' mode: #outer selector: '#a' namespace: 'html' , eol , 'injected' ] raise: Error.
@@ -544,6 +607,7 @@ testValidationErrors
   self should: [ ds patchElements: '<div/>' options: (Dictionary new at: #retryDuration put: -1; yourself) ] raise: Error.
   self should: [ ds patchElements: '<div/>' options: (Dictionary new at: #retryDuration put: '2000'; yourself) ] raise: Error.
   self should: [ ds patchElements: '<div/>' options: (Dictionary new at: #useViewTransition put: 'true'; yourself) ] raise: Error.
+  self should: [ ds patchElements: '<div/>' options: (Dictionary new at: #useViewTransition put: true; at: #viewTransitionSelector put: 123; yourself) ] raise: Error.
   self should: [ ds executeScript: 'x()' options: (Dictionary new at: #autoRemove put: 1; yourself) ] raise: Error.
   self should: [ ds executeScript: 'x()' options: (Dictionary new at: #attributes put: 'type="module"'; yourself) ] raise: Error.
   self should: [ ds executeScript: 'x()' options: (Dictionary new at: #attributes put: (Dictionary new at: 'bad name' put: '1'; yourself); yourself) ] raise: Error.

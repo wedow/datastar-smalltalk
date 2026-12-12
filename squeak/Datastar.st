@@ -404,18 +404,31 @@ patchElements: htmlString mode: aMode selector: selectorString namespace: aNames
 patchElements: htmlString options: optionsOrNil
 	self
 		validateOptions: optionsOrNil
-		allowedKeys: #(#selector #mode #useViewTransition #namespace #eventId #retryDuration).
+		allowedKeys: #(#selector #mode #useViewTransition #viewTransitionSelector #namespace #eventId #retryDuration).
 	^ self
 		patchElements: htmlString
 		selector: (self option: #selector from: optionsOrNil)
 		mode: (self option: #mode from: optionsOrNil)
 		useViewTransition: (self option: #useViewTransition from: optionsOrNil)
+		viewTransitionSelector: (self option: #viewTransitionSelector from: optionsOrNil)
 		namespace: (self option: #namespace from: optionsOrNil)
 		eventId: (self option: #eventId from: optionsOrNil)
 		retryDuration: (self option: #retryDuration from: optionsOrNil)! !
 
 !Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 patchElements: htmlString selector: selectorString mode: aMode useViewTransition: useViewTransitionBool namespace: aNamespace eventId: eventIdString retryDuration: retryDurationMs
+	^ self
+		patchElements: htmlString
+		selector: selectorString
+		mode: aMode
+		useViewTransition: useViewTransitionBool
+		viewTransitionSelector: nil
+		namespace: aNamespace
+		eventId: eventIdString
+		retryDuration: retryDurationMs! !
+
+!Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
+patchElements: htmlString selector: selectorString mode: aMode useViewTransition: useViewTransitionBool viewTransitionSelector: viewTransitionSelectorString namespace: aNamespace eventId: eventIdString retryDuration: retryDurationMs
 	| mode namespace useViewTransition dataLines |
 	mode := self
 		normalizedOption: aMode
@@ -433,6 +446,8 @@ patchElements: htmlString selector: selectorString mode: aMode useViewTransition
 		named: 'useViewTransition'.
 	selectorString notNil ifTrue: [
 		self validateSingleLine: selectorString for: 'selector' ].
+	viewTransitionSelectorString notNil ifTrue: [
+		self validateSingleLine: viewTransitionSelectorString for: 'viewTransitionSelector' ].
 	htmlString notNil ifTrue: [
 		htmlString isString ifFalse: [ ^ self error: 'Datastar elements must be a String' ] ].
 	dataLines := OrderedCollection new.
@@ -441,7 +456,9 @@ patchElements: htmlString selector: selectorString mode: aMode useViewTransition
 	mode = self class defaultPatchMode ifFalse: [
 		dataLines add: 'mode ' , mode asString ].
 	useViewTransition ifTrue: [
-		dataLines add: 'useViewTransition true' ].
+		dataLines add: 'useViewTransition true'.
+		(viewTransitionSelectorString notNil and: [ viewTransitionSelectorString isEmpty not ]) ifTrue: [
+			dataLines add: 'viewTransitionSelector ' , viewTransitionSelectorString asString ] ].
 	namespace = self class defaultNamespace ifFalse: [
 		dataLines add: 'namespace ' , namespace asString ].
 	(htmlString notNil and: [ htmlString isEmpty not ]) ifTrue: [
@@ -497,7 +514,7 @@ removeElements: selectorString
 
 !Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 removeElements: selectorString options: optionsOrNil
-	self validateOptions: optionsOrNil allowedKeys: #(#useViewTransition #eventId #retryDuration).
+	self validateOptions: optionsOrNil allowedKeys: #(#useViewTransition #viewTransitionSelector #eventId #retryDuration).
 	(selectorString notNil and: [ selectorString isString and: [ selectorString isEmpty not ] ]) ifFalse: [
 		^ self error: 'Datastar removeElements requires a selector' ].
 	^ self
@@ -505,6 +522,7 @@ removeElements: selectorString options: optionsOrNil
 		selector: selectorString
 		mode: #remove
 		useViewTransition: (self option: #useViewTransition from: optionsOrNil)
+		viewTransitionSelector: (self option: #viewTransitionSelector from: optionsOrNil)
 		namespace: nil
 		eventId: (self option: #eventId from: optionsOrNil)
 		retryDuration: (self option: #retryDuration from: optionsOrNil)! !
