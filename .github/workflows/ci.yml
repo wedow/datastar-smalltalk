@@ -46,7 +46,7 @@ jobs:
             os: ubuntu-latest
           - smalltalk: Squeak64-6.0
             os: ubuntu-latest
-          - smalltalk: GemStone64-3.7.x
+          - smalltalk: GemStone64-3.7.1
             os: ubuntu-22.04
     name: ${{ matrix.smalltalk }}
     steps:
