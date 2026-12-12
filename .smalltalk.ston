@@ -1,0 +1,16 @@
+SmalltalkCISpec {
+  #loading : [
+    SCIMetacelloLoadSpec {
+      #baseline : 'Datastar',
+      #directory : 'src',
+      #load : [ 'all' ],
+      #platforms : [ #pharo ]
+    },
+    SCIMetacelloLoadSpec {
+      #baseline : 'Datastar',
+      #directory : 'src',
+      #load : [ 'default' ],
+      #platforms : [ #squeak ]
+    }
+  ]
+}
