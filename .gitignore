@@ -2,6 +2,7 @@
 .cuis-test/
 .cuis-upstream/
 .gemstone-filetree/
+.pharo-sdk-test/
 UserChanges/
 __pycache__/
 *.pyc

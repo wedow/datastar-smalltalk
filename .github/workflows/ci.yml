@@ -32,6 +32,17 @@ jobs:
           CUIS_ROOT: ${{ github.workspace }}/.cuis-upstream
         run: bash scripts/test-cuis.sh
 
+  sdk-conformance:
+    runs-on: ubuntu-latest
+    name: SDK Conformance
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+      - run: bash scripts/test-sdk.sh
+        timeout-minutes: 15
+
   smalltalkci:
     runs-on: ${{ matrix.os }}
     strategy:

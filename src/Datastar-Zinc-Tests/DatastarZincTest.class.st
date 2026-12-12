@@ -96,6 +96,56 @@ DatastarZincTest >> testReadSignalsPostEmptyBody [
 ]
 
 { #category : 'tests' }
+DatastarZincTest >> testSdkConformanceEndpointGetAndPost [
+	ZnServer withOSAssignedPortDo: [ :server |
+		| client getPayload postPayload getBody postBody expectedGet expectedPost |
+		server delegate: DatastarZincSdkTestServer delegate.
+		getPayload := '{"events":[',
+			'{"type":"patchElements","elements":"<div id=\"a\">1</div>","selector":"#a","mode":"inner","useViewTransition":true,"viewTransitionSelector":"#main","eventId":"e1","retryDuration":2000},',
+			'{"type":"patchSignals","signals":{"one":1,"two":2},"onlyIfMissing":true},',
+			'{"type":"patchSignals","signals-raw":"{\n\"raw\": true\n}"},',
+			'{"type":"executeScript","script":"go()","autoRemove":false,"attributes":{"type":"text/javascript"}}',
+			']}'.
+		postPayload := '{"events":[{"type":"patchElements","elements":"<div>Merge</div>"}]}'.
+		client := ZnClient new.
+		[
+			getBody := client
+				url: ((server localUrl / 'test') queryAt: 'datastar' put: getPayload; yourself);
+				get.
+			self assert: client isSuccess.
+			expectedGet := 'event: datastar-patch-elements' , self lf
+				, 'id: e1' , self lf
+				, 'retry: 2000' , self lf
+				, 'data: selector #a' , self lf
+				, 'data: mode inner' , self lf
+				, 'data: useViewTransition true' , self lf
+				, 'data: viewTransitionSelector #main' , self lf
+				, 'data: elements <div id="a">1</div>' , self lf , self lf
+				, 'event: datastar-patch-signals' , self lf
+				, 'data: onlyIfMissing true' , self lf
+				, 'data: signals {"one":1,"two":2}' , self lf , self lf
+				, 'event: datastar-patch-signals' , self lf
+				, 'data: signals {' , self lf
+				, 'data: signals "raw": true' , self lf
+				, 'data: signals }' , self lf , self lf
+				, 'event: datastar-patch-elements' , self lf
+				, 'data: selector body' , self lf
+				, 'data: mode append' , self lf
+				, 'data: elements <script type="text/javascript">go()</script>' , self lf , self lf.
+			self assert: getBody equals: expectedGet.
+
+			postBody := client
+				url: server localUrl / 'test';
+				entity: (ZnEntity json: postPayload);
+				post.
+			self assert: client isSuccess.
+			expectedPost := 'event: datastar-patch-elements' , self lf
+				, 'data: elements <div>Merge</div>' , self lf , self lf.
+			self assert: postBody equals: expectedPost
+		] ensure: [ client close ] ]
+]
+
+{ #category : 'tests' }
 DatastarZincTest >> testSseResponseHeadersAndUtf8BinarySerialization [
 	| request response rawOut decoded expected |
 	request := ZnRequest get: '/sse'.
