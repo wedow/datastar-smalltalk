@@ -3,7 +3,7 @@ set -euo pipefail
 
 REPO_ROOT="$(CDPATH= cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 CUIS_ROOT="${CUIS_ROOT:-$HOME/.cuis/versions/master}"
-CUIS_IMAGE="${CUIS_IMAGE:-$(ls "$CUIS_ROOT"/CuisImage/Cuis7.9-*.image | head -n 1)}"
+CUIS_IMAGE="${CUIS_IMAGE:-$(ls "$CUIS_ROOT"/CuisImage/Cuis[0-9]*.image | head -n 1)}"
 CUIS_CHANGES="${CUIS_CHANGES:-${CUIS_IMAGE%.image}.changes}"
 CUIS_SOURCES="${CUIS_SOURCES:-$(ls "$CUIS_ROOT"/CuisImage/*.sources | head -n 1)}"
 CUIS_VM="${CUIS_VM:-$CUIS_ROOT/CuisVM.app/Contents/Linux-x86_64/squeak}"
@@ -56,5 +56,5 @@ ST
 
 (
   cd "$WORKDIR"
-  timeout 30 "$CUIS_VM" -headless "$WORKDIR/test.image" -s "$WORKDIR/run.st"
+  timeout 30 "$CUIS_VM" -vm-sound-null -vm-display-null "$WORKDIR/test.image" -s "$WORKDIR/run.st"
 )

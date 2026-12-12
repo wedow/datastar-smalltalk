@@ -1,5 +1,6 @@
 .ansi-test-store/
 .cuis-test/
+.cuis-upstream/
 UserChanges/
 __pycache__/
 *.pyc

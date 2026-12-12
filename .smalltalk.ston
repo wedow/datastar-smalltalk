@@ -10,7 +10,7 @@ SmalltalkCISpec {
       #baseline : 'Datastar',
       #directory : 'src',
       #load : [ 'default' ],
-      #platforms : [ #squeak ]
+      #platforms : [ #squeak, #gemstone ]
     }
   ]
 }

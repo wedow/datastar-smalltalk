@@ -49,9 +49,20 @@ CodePackageFile installPackage: 'path/to/cuis/Datastar.pck.st' asFileEntry.
 
 Load via Metacello (`'default'`) or file in `squeak/Datastar.st` (and `squeak/DatastarTests.st`).
 
+### GemStone/S
+
+Load the core `'default'` group via Metacello (`src/` Tonel):
+
+```smalltalk
+Metacello new
+	baseline: 'Datastar';
+	repository: 'github://wedow/datastar-smalltalk:main/src';
+	load.
+```
+
 ### ANSI Smalltalk (SIF 1.0)
 
-File in `ansi/Datastar.st` (and `ansi/DatastarTests.st` with SUnit loaded).
+File in `ansi/Datastar.st` (and `ansi/DatastarTests.st` with SUnit loaded). Compatible with ANSI SIF 1.0 Smalltalks, and portable to VA Smalltalk (VAST), Cincom VisualWorks, and Glamorous Toolkit (Pharo baseline).
 
 ## Usage
 
@@ -120,7 +131,7 @@ bash scripts/test-ansi.sh
 bash scripts/test-cuis.sh
 ```
 
-CI runs `scripts/generate.py --check` and `smalltalkCI` across Pharo 12, Pharo 13, and Squeak 6.0.
+CI runs `scripts/generate.py --check`, headless Cuis, and `smalltalkCI` across Pharo 12, Pharo 13, Pharo 14, Squeak 6.0, and GemStone/S 3.7.
 
 ## License
 

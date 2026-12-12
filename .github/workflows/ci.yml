@@ -16,12 +16,28 @@ jobs:
           python-version: '3.x'
       - run: python3 scripts/generate.py --check
 
+  cuis:
+    runs-on: ubuntu-latest
+    name: Cuis
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout Cuis-Smalltalk-Dev
+        uses: actions/checkout@v4
+        with:
+          repository: Cuis-Smalltalk/Cuis-Smalltalk-Dev
+          path: .cuis-upstream
+          fetch-depth: 1
+      - name: Run Cuis SUnit suite
+        env:
+          CUIS_ROOT: ${{ github.workspace }}/.cuis-upstream
+        run: bash scripts/test-cuis.sh
+
   smalltalkci:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        smalltalk: [Pharo64-12, Pharo64-13, Squeak64-6.0]
+        smalltalk: [Pharo64-12, Pharo64-13, Pharo64-14, Squeak64-6.0, GemStone64-3.7.x]
     name: ${{ matrix.smalltalk }}
     steps:
       - uses: actions/checkout@v4
@@ -30,4 +46,4 @@ jobs:
         with:
           smalltalk-image: ${{ matrix.smalltalk }}
       - run: smalltalkci -s ${{ steps.smalltalkci.outputs.smalltalk-image }}
-        timeout-minutes: 15
+        timeout-minutes: 20
