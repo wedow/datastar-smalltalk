@@ -1,6 +1,7 @@
 .ansi-test-store/
 .cuis-test/
 .cuis-upstream/
+.gemstone-filetree/
 UserChanges/
 __pycache__/
 *.pyc

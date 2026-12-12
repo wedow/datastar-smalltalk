@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import json
 import re
+import shutil
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -287,6 +289,84 @@ def render_squeak(cls: ClassDef) -> str:
     return "\n".join(lines) + "\n"
 
 
+def extract_selector(sig_and_body: str) -> str:
+    sig = sig_and_body.splitlines()[0].strip()
+    if ":" in sig:
+        return "".join(re.findall(r"[A-Za-z0-9_]+:", sig))
+    return sig.split()[0]
+
+
+def write_filetree_package(root: Path, pkg_name: str, classes: list[ClassDef]) -> None:
+    pkg_dir = root / f"{pkg_name}.package"
+    meta_dir = pkg_dir / "monticello.meta"
+    meta_dir.mkdir(parents=True, exist_ok=True)
+    (pkg_dir / "properties.json").write_text("{}\n", encoding="utf-8")
+    (pkg_dir / ".filetree").write_text(
+        '{\n\t"noMethodMetaData" : true,\n\t"separateMethodMetaAndSource" : false,\n\t"useCypressPropertiesFile" : true }\n',
+        encoding="utf-8",
+    )
+    cat_sym = f"#'{pkg_name}'" if "-" in pkg_name else f"#{pkg_name}"
+    (meta_dir / "package").write_text(f"(name '{pkg_name}')\n", encoding="utf-8")
+    (meta_dir / "categories.st").write_text(f"SystemOrganization addCategory: {cat_sym}!\n", encoding="utf-8")
+    (meta_dir / "initializers.st").write_text("", encoding="utf-8")
+    (meta_dir / "version").write_text(
+        f"(name '{pkg_name}-DS.1' message 'Generated from canonical Tonel' "
+        "id '00000000-0000-0000-0000-000000000001' date '1 January 2026' "
+        "time '12:00:00 am' author 'DS' ancestors () stepChildren ())\n",
+        encoding="utf-8",
+    )
+
+    for cls in classes:
+        cls_dir = pkg_dir / f"{cls.name}.class"
+        (cls_dir / "class").mkdir(parents=True, exist_ok=True)
+        (cls_dir / "instance").mkdir(parents=True, exist_ok=True)
+        (cls_dir / "README.md").write_text(f"{cls.comment}\n" if cls.comment else "", encoding="utf-8")
+        (cls_dir / "properties.json").write_text(
+            json.dumps(
+                {
+                    "category": cls.category,
+                    "classinstvars": [],
+                    "classvars": cls.class_vars,
+                    "commentStamp": STAMP,
+                    "instvars": cls.inst_vars,
+                    "name": cls.name,
+                    "pools": [],
+                    "super": cls.superclass,
+                    "type": "normal",
+                },
+                indent="\t",
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+        method_props: dict[str, dict[str, str]] = {"class": {}, "instance": {}}
+        for m in cls.methods:
+            side_key = "class" if m.is_class_side else "instance"
+            sel = extract_selector(m.signature_and_body)
+            method_props[side_key][sel] = STAMP
+            filename = sel.replace(":", ".") + ".st"
+            (cls_dir / side_key / filename).write_text(
+                f"{m.category}\n{indent_body(m.signature_and_body)}\n",
+                encoding="utf-8",
+            )
+        (cls_dir / "methodProperties.json").write_text(
+            json.dumps(method_props, indent="\t") + "\n",
+            encoding="utf-8",
+        )
+
+
+def write_filetree(out_dir: Path) -> None:
+    if out_dir.exists():
+        shutil.rmtree(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    baseline = parse_tonel_class(ROOT / "src" / "BaselineOfDatastar" / "BaselineOfDatastar.class.st")
+    core = parse_tonel_class(ROOT / "src" / "Datastar" / "Datastar.class.st")
+    tests = parse_tonel_class(ROOT / "src" / "Datastar-Tests" / "DatastarTest.class.st")
+    write_filetree_package(out_dir, "BaselineOfDatastar", [baseline])
+    write_filetree_package(out_dir, "Datastar", [core])
+    write_filetree_package(out_dir, "Datastar-Tests", [tests])
+
+
 def build_outputs() -> dict[Path, str]:
     core = parse_tonel_class(ROOT / "src" / "Datastar" / "Datastar.class.st")
     tests = parse_tonel_class(ROOT / "src" / "Datastar-Tests" / "DatastarTest.class.st")
@@ -309,7 +389,18 @@ def main() -> int:
         action="store_true",
         help="Verify generated files are up to date without modifying them.",
     )
+    parser.add_argument(
+        "--filetree",
+        type=Path,
+        metavar="DIR",
+        help="Export a Monticello FileTree repository (for GemStone/Metacello) into DIR.",
+    )
     args = parser.parse_args()
+
+    if args.filetree is not None:
+        write_filetree(args.filetree)
+        print(f"wrote FileTree to {args.filetree}")
+        return 0
 
     outputs = build_outputs()
     if args.check:

@@ -51,6 +51,9 @@ jobs:
     name: ${{ matrix.smalltalk }}
     steps:
       - uses: actions/checkout@v4
+      - name: Generate FileTree for GemStone
+        if: startsWith(matrix.smalltalk, 'GemStone')
+        run: python3 scripts/generate.py --filetree .gemstone-filetree
       - uses: hpi-swa/setup-smalltalkCI@v1
         id: smalltalkci
         with:

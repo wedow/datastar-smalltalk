@@ -10,7 +10,13 @@ SmalltalkCISpec {
       #baseline : 'Datastar',
       #directory : 'src',
       #load : [ 'default' ],
-      #platforms : [ #squeak, #gemstone ]
+      #platforms : [ #squeak ]
+    },
+    SCIMetacelloLoadSpec {
+      #baseline : 'Datastar',
+      #directory : '.gemstone-filetree',
+      #load : [ 'default' ],
+      #platforms : [ #gemstone ]
     }
   ]
 }

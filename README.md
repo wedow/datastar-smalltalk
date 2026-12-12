@@ -51,12 +51,16 @@ Load via Metacello (`'default'`) or file in `squeak/Datastar.st` (and `squeak/Da
 
 ### GemStone/S
 
-Load the core `'default'` group via Metacello (`src/` Tonel):
+With Rowan, load the core `'default'` group from `src/` (Tonel). For classic GsDevKit/Metacello without Tonel, export a FileTree copy and load from it:
+
+```bash
+python3 scripts/generate.py --filetree filetree
+```
 
 ```smalltalk
 Metacello new
 	baseline: 'Datastar';
-	repository: 'github://wedow/datastar-smalltalk:main/src';
+	repository: 'filetree:///path/to/datastar-smalltalk/filetree';
 	load.
 ```
 
