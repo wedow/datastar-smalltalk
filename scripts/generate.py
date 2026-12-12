@@ -11,6 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+STAMP = "DS 1/1/2026 00:00"
 
 
 @dataclass
@@ -229,6 +230,22 @@ def render_ansi(cls: ClassDef) -> str:
     return "\n".join(chunks) + "\n"
 
 
+def _append_chunk_body(lines: list[str], cls: ClassDef) -> None:
+    if cls.comment:
+        lines.extend(
+            [
+                "",
+                f"!{cls.name} commentStamp: '{STAMP}' prior: 0!",
+                f"{escape_chunk(cls.comment)}!",
+            ]
+        )
+    for m in ordered_methods(cls):
+        side = " class" if m.is_class_side else ""
+        lines.append("")
+        lines.append(f"!{cls.name}{side} methodsFor: '{escape_st_string(m.category)}' stamp: '{STAMP}'!")
+        lines.append(f"{escape_chunk(indent_body(m.signature_and_body))}! !")
+
+
 def render_cuis(cls: ClassDef, package_name: str, requires: list[str], category_name: str) -> str:
     description = " ".join(cls.comment.split()) if cls.comment else package_name
     lines: list[str] = [
@@ -254,19 +271,7 @@ def render_cuis(cls: ClassDef, package_name: str, requires: list[str], category_
             "\tinstanceVariableNames: ''!",
         ]
     )
-    if cls.comment:
-        lines.extend(
-            [
-                "",
-                f"!{cls.name} commentStamp: '<historical>' prior: 0!",
-                f"{escape_chunk(cls.comment)}!",
-            ]
-        )
-    for m in ordered_methods(cls):
-        side = " class" if m.is_class_side else ""
-        lines.append("")
-        lines.append(f"!{cls.name}{side} methodsFor: '{escape_st_string(m.category)}' stamp: 'datastar-smalltalk'!")
-        lines.append(f"{escape_chunk(indent_body(m.signature_and_body))}! !")
+    _append_chunk_body(lines, cls)
     return "\n".join(lines) + "\n"
 
 
@@ -278,19 +283,7 @@ def render_squeak(cls: ClassDef) -> str:
         "\tpoolDictionaries: ''",
         f"\tcategory: '{cls.category}'!",
     ]
-    if cls.comment:
-        lines.extend(
-            [
-                "",
-                f"!{cls.name} commentStamp: '<historical>' prior: 0!",
-                f"{escape_chunk(cls.comment)}!",
-            ]
-        )
-    for m in ordered_methods(cls):
-        side = " class" if m.is_class_side else ""
-        lines.append("")
-        lines.append(f"!{cls.name}{side} methodsFor: '{escape_st_string(m.category)}' stamp: 'datastar-smalltalk'!")
-        lines.append(f"{escape_chunk(indent_body(m.signature_and_body))}! !")
+    _append_chunk_body(lines, cls)
     return "\n".join(lines) + "\n"
 
 

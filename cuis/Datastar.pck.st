@@ -13,16 +13,16 @@ Object subclass: #Datastar
 Datastar class
 	instanceVariableNames: ''!
 
-!Datastar commentStamp: '<historical>' prior: 0!
+!Datastar commentStamp: 'DS 1/1/2026 00:00' prior: 0!
 Datastar v1 Server-Sent Events (SSE) encoder and signal reader written in pure
 ANSI Smalltalk. Transport-agnostic: writes UTF-8-ready text frames onto any
 puttable stream and delegates HTTP/UTF-8 encoding and flushing to adapters.!
 
-!Datastar class methodsFor: 'constants' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'constants' stamp: 'DS 1/1/2026 00:00'!
 datastarKey
 	^ 'datastar'! !
 
-!Datastar class methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 decodeUtf8Byte: byte from: aReadStream to: outStream
 	| b2 b3 b4 cp |
 	byte < 16r80 ifTrue: [
@@ -52,19 +52,19 @@ decodeUtf8Byte: byte from: aReadStream to: outStream
 		^ self ].
 	^ self error: 'Invalid UTF-8 sequence in Datastar query'! !
 
-!Datastar class methodsFor: 'constants' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'constants' stamp: 'DS 1/1/2026 00:00'!
 defaultNamespace
 	^ #html! !
 
-!Datastar class methodsFor: 'constants' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'constants' stamp: 'DS 1/1/2026 00:00'!
 defaultPatchMode
 	^ #outer! !
 
-!Datastar class methodsFor: 'constants' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'constants' stamp: 'DS 1/1/2026 00:00'!
 defaultRetryDuration
 	^ 1000! !
 
-!Datastar class methodsFor: 'signals' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'signals' stamp: 'DS 1/1/2026 00:00'!
 extractSignalsJsonForMethod: methodString query: queryStringOrDict body: bodyString
 	| method |
 	(methodString notNil and: [ methodString isString ]) ifFalse: [
@@ -81,7 +81,7 @@ extractSignalsJsonForMethod: methodString query: queryStringOrDict body: bodyStr
 	bodyString isEmpty ifTrue: [ ^ nil ].
 	^ bodyString! !
 
-!Datastar class methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 hexValueOf: aCharacter
 	| code |
 	code := aCharacter codePoint.
@@ -90,15 +90,15 @@ hexValueOf: aCharacter
 	(code between: 97 and: 102) ifTrue: [ ^ code - 87 ].
 	^ self error: 'Invalid percent-encoding hex digit'! !
 
-!Datastar class methodsFor: 'signals' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'signals' stamp: 'DS 1/1/2026 00:00'!
 jsonParser
 	^ JsonParser! !
 
-!Datastar class methodsFor: 'signals' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'signals' stamp: 'DS 1/1/2026 00:00'!
 jsonParser: aBlockOrNil
 	JsonParser := aBlockOrNil! !
 
-!Datastar class methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 nextPercentByteFrom: aReadStream
 	| high low |
 	aReadStream atEnd ifTrue: [ ^ self error: 'Truncated percent-encoding in Datastar query' ].
@@ -107,7 +107,7 @@ nextPercentByteFrom: aReadStream
 	low := self hexValueOf: aReadStream next.
 	^ (high bitShift: 4) + low! !
 
-!Datastar class methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 nextUtf8ContinuationByteFrom: aReadStream
 	| byte |
 	(aReadStream atEnd not and: [ aReadStream next = $% ]) ifFalse: [
@@ -117,19 +117,19 @@ nextUtf8ContinuationByteFrom: aReadStream
 		^ self error: 'Invalid UTF-8 continuation byte in Datastar query' ].
 	^ byte! !
 
-!Datastar class methodsFor: 'instance creation' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'instance creation' stamp: 'DS 1/1/2026 00:00'!
 on: aStream
 	^ self basicNew initializeOn: aStream! !
 
-!Datastar class methodsFor: 'constants' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'constants' stamp: 'DS 1/1/2026 00:00'!
 patchElementsEventType
 	^ 'datastar-patch-elements'! !
 
-!Datastar class methodsFor: 'constants' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'constants' stamp: 'DS 1/1/2026 00:00'!
 patchSignalsEventType
 	^ 'datastar-patch-signals'! !
 
-!Datastar class methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 percentDecode: aString
 	| in out ch byte |
 	in := ReadStream on: aString.
@@ -146,7 +146,7 @@ percentDecode: aString
 					ifFalse: [ out nextPut: ch ] ] ].
 	^ out contents! !
 
-!Datastar class methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 queryParameterNamed: aKey from: queryString
 	| len start amp eq segment rawKey rawValue |
 	len := queryString size.
@@ -172,7 +172,7 @@ queryParameterNamed: aKey from: queryString
 		start := amp + 1 ].
 	^ nil! !
 
-!Datastar class methodsFor: 'signals' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'signals' stamp: 'DS 1/1/2026 00:00'!
 readSignalsForMethod: methodString query: queryStringOrDict body: bodyString
 	^ self
 		readSignalsForMethod: methodString
@@ -180,14 +180,14 @@ readSignalsForMethod: methodString query: queryStringOrDict body: bodyString
 		body: bodyString
 		parser: self jsonParser! !
 
-!Datastar class methodsFor: 'signals' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'signals' stamp: 'DS 1/1/2026 00:00'!
 readSignalsForMethod: methodString query: queryStringOrDict body: bodyString parser: aParserBlock
 	| json |
 	aParserBlock isNil ifTrue: [ ^ self error: 'No Datastar JSON parser configured' ].
 	json := self extractSignalsJsonForMethod: methodString query: queryStringOrDict body: bodyString.
 	^ self readSignalsFromJson: json parser: aParserBlock! !
 
-!Datastar class methodsFor: 'signals' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'signals' stamp: 'DS 1/1/2026 00:00'!
 readSignalsFromJson: jsonString parser: aParserBlock
 	aParserBlock isNil ifTrue: [ ^ self error: 'No Datastar JSON parser configured' ].
 	jsonString isNil ifTrue: [ ^ Dictionary new ].
@@ -196,35 +196,35 @@ readSignalsFromJson: jsonString parser: aParserBlock
 	jsonString isEmpty ifTrue: [ ^ Dictionary new ].
 	^ aParserBlock value: jsonString! !
 
-!Datastar class methodsFor: 'constants' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'constants' stamp: 'DS 1/1/2026 00:00'!
 sseHeaders
 	^ Dictionary new
 		at: 'Cache-Control' put: 'no-cache';
 		at: 'Content-Type' put: 'text/event-stream';
 		yourself! !
 
-!Datastar class methodsFor: 'constants' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'constants' stamp: 'DS 1/1/2026 00:00'!
 sseHeadersForHttp11
 	^ self sseHeaders
 		at: 'Connection' put: 'keep-alive';
 		yourself! !
 
-!Datastar class methodsFor: 'instance creation' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'instance creation' stamp: 'DS 1/1/2026 00:00'!
 streamContents: aBlock
 	| out |
 	out := WriteStream on: String new.
 	aBlock value: (self on: out).
 	^ out contents! !
 
-!Datastar class methodsFor: 'constants' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'constants' stamp: 'DS 1/1/2026 00:00'!
 validNamespaces
 	^ #(#html #svg #mathml)! !
 
-!Datastar class methodsFor: 'constants' stamp: 'datastar-smalltalk'!
+!Datastar class methodsFor: 'constants' stamp: 'DS 1/1/2026 00:00'!
 validPatchModes
 	^ #(#outer #inner #replace #prepend #append #before #after #remove)! !
 
-!Datastar methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 append: aKey lines: aString to: dataLines
 	"Split on CR, LF, or CRLF in a single pass so no embedded line break can forge SSE fields."
 
@@ -255,7 +255,7 @@ append: aKey lines: aString to: dataLines
 	hasPendingEmpty ifTrue: [
 		dataLines add: aKey , ' ' , line contents ]! !
 
-!Datastar methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 appendEscapedAttributeValue: aString on: aStream
 	aString do: [ :ch |
 		ch = $&
@@ -271,7 +271,7 @@ appendEscapedAttributeValue: aString on: aStream
 									ifTrue: [ aStream nextPutAll: '&gt;' ]
 									ifFalse: [ aStream nextPut: ch ] ] ] ] ]! !
 
-!Datastar methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 appendScriptAttribute: nameObject value: valueObject on: aStream
 	| nameString |
 	(nameObject notNil and: [ nameObject isString ]) ifFalse: [
@@ -290,7 +290,7 @@ appendScriptAttribute: nameObject value: valueObject on: aStream
 	self appendEscapedAttributeValue: valueObject asString on: aStream.
 	aStream nextPut: $"! !
 
-!Datastar methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 appendScriptAttributes: attributesOrNil on: aStream
 	| sortedKeys |
 	attributesOrNil isNil ifTrue: [ ^ self ].
@@ -314,18 +314,18 @@ appendScriptAttributes: attributesOrNil on: aStream
 			value: (attributesOrNil at: key)
 			on: aStream ]! !
 
-!Datastar methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 booleanOption: aValueOrNil default: defaultBoolean named: optionName
 	aValueOrNil isNil ifTrue: [ ^ defaultBoolean ].
 	(aValueOrNil == true or: [ aValueOrNil == false ]) ifFalse: [
 		^ self error: 'Datastar ' , optionName , ' must be a Boolean' ].
 	^ aValueOrNil! !
 
-!Datastar methodsFor: 'datastar' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 executeScript: jsString
 	^ self executeScript: jsString autoRemove: true! !
 
-!Datastar methodsFor: 'datastar' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 executeScript: jsString autoRemove: aBoolean
 	^ self
 		executeScript: jsString
@@ -334,7 +334,7 @@ executeScript: jsString autoRemove: aBoolean
 		eventId: nil
 		retryDuration: nil! !
 
-!Datastar methodsFor: 'datastar' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 executeScript: jsString autoRemove: autoRemoveBool attributes: attributesOrNil eventId: eventIdString retryDuration: retryDurationMs
 	| autoRemove tag |
 	(jsString notNil and: [ jsString isString ]) ifFalse: [
@@ -354,7 +354,7 @@ executeScript: jsString autoRemove: autoRemoveBool attributes: attributesOrNil e
 		eventId: eventIdString
 		retryDuration: retryDurationMs! !
 
-!Datastar methodsFor: 'datastar' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 executeScript: jsString options: optionsOrNil
 	self validateOptions: optionsOrNil allowedKeys: #(#autoRemove #attributes #eventId #retryDuration).
 	^ self
@@ -364,12 +364,12 @@ executeScript: jsString options: optionsOrNil
 		eventId: (self option: #eventId from: optionsOrNil)
 		retryDuration: (self option: #retryDuration from: optionsOrNil)! !
 
-!Datastar methodsFor: 'initialize-release' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'initialize-release' stamp: 'DS 1/1/2026 00:00'!
 initializeOn: aStream
 	stream := aStream.
 	^ self! !
 
-!Datastar methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 normalizedOption: aValueOrNil default: defaultSymbol valid: validSymbols named: optionName
 	| symbol |
 	aValueOrNil isNil ifTrue: [ ^ defaultSymbol ].
@@ -381,24 +381,24 @@ normalizedOption: aValueOrNil default: defaultSymbol valid: validSymbols named: 
 		^ self error: 'Invalid Datastar ' , optionName , ': ' , aValueOrNil asString ].
 	^ symbol! !
 
-!Datastar methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 option: aSymbol from: optionsOrNil
 	optionsOrNil isNil ifTrue: [ ^ nil ].
 	^ optionsOrNil at: aSymbol ifAbsent: [ nil ]! !
 
-!Datastar methodsFor: 'datastar' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 patchElements: htmlString
 	^ self patchElements: htmlString mode: #outer! !
 
-!Datastar methodsFor: 'datastar' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 patchElements: htmlString mode: aMode
 	^ self patchElements: htmlString mode: aMode selector: nil! !
 
-!Datastar methodsFor: 'datastar' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 patchElements: htmlString mode: aMode selector: selectorString
 	^ self patchElements: htmlString mode: aMode selector: selectorString namespace: nil! !
 
-!Datastar methodsFor: 'datastar' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 patchElements: htmlString mode: aMode selector: selectorString namespace: aNamespace
 	^ self
 		patchElements: htmlString
@@ -409,7 +409,7 @@ patchElements: htmlString mode: aMode selector: selectorString namespace: aNames
 		eventId: nil
 		retryDuration: nil! !
 
-!Datastar methodsFor: 'datastar' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 patchElements: htmlString options: optionsOrNil
 	self
 		validateOptions: optionsOrNil
@@ -423,7 +423,7 @@ patchElements: htmlString options: optionsOrNil
 		eventId: (self option: #eventId from: optionsOrNil)
 		retryDuration: (self option: #retryDuration from: optionsOrNil)! !
 
-!Datastar methodsFor: 'datastar' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 patchElements: htmlString selector: selectorString mode: aMode useViewTransition: useViewTransitionBool namespace: aNamespace eventId: eventIdString retryDuration: retryDurationMs
 	| mode namespace useViewTransition dataLines |
 	mode := self
@@ -461,11 +461,11 @@ patchElements: htmlString selector: selectorString mode: aMode useViewTransition
 		eventId: eventIdString
 		retryDuration: retryDurationMs! !
 
-!Datastar methodsFor: 'datastar' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 patchSignals: jsonString
 	^ self patchSignals: jsonString onlyIfMissing: false! !
 
-!Datastar methodsFor: 'datastar' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 patchSignals: jsonString onlyIfMissing: aBoolean
 	^ self
 		patchSignals: jsonString
@@ -473,7 +473,7 @@ patchSignals: jsonString onlyIfMissing: aBoolean
 		eventId: nil
 		retryDuration: nil! !
 
-!Datastar methodsFor: 'datastar' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 patchSignals: jsonString onlyIfMissing: onlyIfMissingBool eventId: eventIdString retryDuration: retryDurationMs
 	| onlyIfMissing dataLines |
 	(jsonString notNil and: [ jsonString isString and: [ jsonString isEmpty not ] ]) ifFalse: [
@@ -491,7 +491,7 @@ patchSignals: jsonString onlyIfMissing: onlyIfMissingBool eventId: eventIdString
 		eventId: eventIdString
 		retryDuration: retryDurationMs! !
 
-!Datastar methodsFor: 'datastar' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 patchSignals: jsonString options: optionsOrNil
 	self validateOptions: optionsOrNil allowedKeys: #(#onlyIfMissing #eventId #retryDuration).
 	^ self
@@ -500,11 +500,11 @@ patchSignals: jsonString options: optionsOrNil
 		eventId: (self option: #eventId from: optionsOrNil)
 		retryDuration: (self option: #retryDuration from: optionsOrNil)! !
 
-!Datastar methodsFor: 'datastar' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 removeElements: selectorString
 	^ self removeElements: selectorString options: nil! !
 
-!Datastar methodsFor: 'datastar' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 removeElements: selectorString options: optionsOrNil
 	self validateOptions: optionsOrNil allowedKeys: #(#useViewTransition #eventId #retryDuration).
 	(selectorString notNil and: [ selectorString isString and: [ selectorString isEmpty not ] ]) ifFalse: [
@@ -518,7 +518,7 @@ removeElements: selectorString options: optionsOrNil
 		eventId: (self option: #eventId from: optionsOrNil)
 		retryDuration: (self option: #retryDuration from: optionsOrNil)! !
 
-!Datastar methodsFor: 'datastar' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'datastar' stamp: 'DS 1/1/2026 00:00'!
 sendEvent: eventType dataLines: dataLines eventId: eventIdString retryDuration: retryDurationMs
 	| event |
 	(eventType notNil and: [ eventType isString and: [ eventType isEmpty not ] ]) ifFalse: [
@@ -542,11 +542,11 @@ sendEvent: eventType dataLines: dataLines eventId: eventIdString retryDuration: 
 	stream nextPutAll: event contents.
 	^ self! !
 
-!Datastar methodsFor: 'accessing' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'accessing' stamp: 'DS 1/1/2026 00:00'!
 stream
 	^ stream! !
 
-!Datastar methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 validateOptions: optionsOrNil allowedKeys: allowedKeys
 	optionsOrNil isNil ifTrue: [ ^ self ].
 	(optionsOrNil isString or: [ optionsOrNil isKindOf: SequenceableCollection ]) ifTrue: [
@@ -556,7 +556,7 @@ validateOptions: optionsOrNil allowedKeys: allowedKeys
 			^ self error: 'Unknown Datastar option: ' , key printString ] ].
 	^ self! !
 
-!Datastar methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!Datastar methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 validateSingleLine: aString for: fieldName
 	aString isString ifFalse: [
 		^ self error: 'Datastar ' , fieldName , ' must be a String' ].

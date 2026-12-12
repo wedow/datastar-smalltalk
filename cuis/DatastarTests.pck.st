@@ -14,31 +14,31 @@ TestCase subclass: #DatastarTest
 DatastarTest class
 	instanceVariableNames: ''!
 
-!DatastarTest commentStamp: '<historical>' prior: 0!
+!DatastarTest commentStamp: 'DS 1/1/2026 00:00' prior: 0!
 Portable ANSI SUnit conformance test suite for Datastar v1 covering the ADR
 specification, official golden cases, UTF-8 query decoding, and header/option
 newline injection guards.!
 
-!DatastarTest methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 cr
 	^ String with: Character cr! !
 
-!DatastarTest methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 crlf
 	^ String with: Character cr with: Character lf! !
 
-!DatastarTest methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 lf
 	^ String with: Character lf! !
 
-!DatastarTest methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 unicodeStringWithCodePoint: anInteger
 	| out |
 	out := WriteStream on: String new.
 	out nextPut: (Character codePoint: anInteger).
 	^ out contents! !
 
-!DatastarTest methodsFor: 'private' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'private' stamp: 'DS 1/1/2026 00:00'!
 sseFrame: lines
 	| out |
 	out := WriteStream on: String new.
@@ -47,7 +47,7 @@ sseFrame: lines
 	out nextPut: Character lf.
 	^ out contents! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testExecuteScriptAssociationAndRawStringAttributes
 	| actual expected attrs |
 	attrs := OrderedCollection new
@@ -81,7 +81,7 @@ testExecuteScriptAssociationAndRawStringAttributes
 		'data: elements <script type="module" defer data-effect="el.remove()">go()</script>').
 	self assert: actual = expected! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testExecuteScriptDefaults
 	| actual expected |
 	actual := Datastar streamContents: [ :ds |
@@ -99,7 +99,7 @@ testExecuteScriptDefaults
 			yourself) ].
 	self assert: actual = expected! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testExecuteScriptDictionaryAttributesAndEscaping
 	| actual expected attrs |
 	attrs := Dictionary new
@@ -122,7 +122,7 @@ testExecuteScriptDictionaryAttributesAndEscaping
 		'data: elements <script data-meta="a&amp;b &quot;quoted&quot; &lt;tag&gt;" type="application/javascript" data-effect="el.remove()">run();</script>').
 	self assert: actual = expected! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testExecuteScriptMultilineAndOptions
 	| actual expected script |
 	script := 'if (true) {' , self lf , '  console.log(''hello'');' , self lf , '}'.
@@ -137,7 +137,7 @@ testExecuteScriptMultilineAndOptions
 		'data: elements }</script>').
 	self assert: actual = expected! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testPatchElementsAllModes
 	#('outer' 'inner' 'replace' 'prepend' 'append' 'before' 'after' 'remove') do: [ :modeName |
 		| actual expected expectedLines |
@@ -157,7 +157,7 @@ testPatchElementsAllModes
 			'data: mode append'
 			'data: elements <div id="x">ok</div>'))! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testPatchElementsAllNamespaces
 	| actual expected |
 	actual := Datastar streamContents: [ :ds |
@@ -186,7 +186,7 @@ testPatchElementsAllNamespaces
 		'data: elements <mi>x</mi>').
 	self assert: actual = expected! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testPatchElementsAllOptions
 	| actual expected |
 	actual := Datastar streamContents: [ :ds |
@@ -209,7 +209,7 @@ testPatchElementsAllOptions
 		'data: elements <div>Merge</div>').
 	self assert: actual = expected! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testPatchElementsDefaults
 	| actual expected |
 	actual := Datastar streamContents: [ :ds |
@@ -228,7 +228,7 @@ testPatchElementsDefaults
 			yourself) ].
 	self assert: actual = expected! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testPatchElementsMultilineLfCrCrlfAndBlankLines
 	| expectedMultiline htmlLf htmlCr htmlCrlf expectedBlank |
 	expectedMultiline := self sseFrame: #(
@@ -254,7 +254,7 @@ testPatchElementsMultilineLfCrCrlfAndBlankLines
 	self assert: (Datastar streamContents: [ :ds |
 		ds patchElements: '<a>' , self cr , self crlf , '</a>' ]) = expectedBlank! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testPatchElementsTwoEventsAndCascading
 	| out ds returned actual expected |
 	out := WriteStream on: String new.
@@ -271,7 +271,7 @@ testPatchElementsTwoEventsAndCascading
 			'data: elements <div>Merge 2</div>')).
 	self assert: actual = expected! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testPatchElementsUnicode
 	| html actual expected |
 	html := '<div>caf'
@@ -285,7 +285,7 @@ testPatchElementsUnicode
 		, self lf.
 	self assert: actual = expected! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testPatchElementsZeroRetryDuration
 	| actual expected |
 	actual := Datastar streamContents: [ :ds |
@@ -298,7 +298,7 @@ testPatchElementsZeroRetryDuration
 		'data: elements <div>ok</div>').
 	self assert: actual = expected! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testPatchSignalsAllOptions
 	| actual expected |
 	actual := Datastar streamContents: [ :ds |
@@ -315,7 +315,7 @@ testPatchSignalsAllOptions
 		'data: signals {"one":1,"two":2}').
 	self assert: actual = expected! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testPatchSignalsDefaults
 	| actual expected |
 	actual := Datastar streamContents: [ :ds |
@@ -329,7 +329,7 @@ testPatchSignalsDefaults
 		ds patchSignals: '{"one":1,"two":2}' onlyIfMissing: false ].
 	self assert: actual = expected! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testPatchSignalsMultilineJson
 	| expected jsonLf jsonCrlf |
 	expected := self sseFrame: #(
@@ -343,7 +343,7 @@ testPatchSignalsMultilineJson
 	self assert: (Datastar streamContents: [ :ds | ds patchSignals: jsonLf ]) = expected.
 	self assert: (Datastar streamContents: [ :ds | ds patchSignals: jsonCrlf ]) = expected! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testPatchSignalsRejectsInvalidInput
 	| ds |
 	ds := Datastar on: (WriteStream on: String new).
@@ -352,7 +352,7 @@ testPatchSignalsRejectsInvalidInput
 	self should: [ ds patchSignals: 123 ] raise: Error.
 	self should: [ ds patchSignals: '{"a":1}' onlyIfMissing: 'true' ] raise: Error! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testPatchSignalsRemoveSignals
 	| actual expected |
 	actual := Datastar streamContents: [ :ds |
@@ -367,7 +367,7 @@ testPatchSignalsRemoveSignals
 		'data: signals {"one":null,"two":{"alpha":null}}').
 	self assert: actual = expected! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testReadSignalsGetDictionaryAndDelete
 	| dict capturedMethod |
 	dict := Dictionary new
@@ -385,7 +385,7 @@ testReadSignalsGetDictionaryAndDelete
 		parser: [ :json | json ].
 	self assert: capturedMethod = '{"ok":true}'! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testReadSignalsGetQueryStringAndUtf8
 	| captured expectedUtf8 decoded |
 	captured := Datastar
@@ -409,7 +409,7 @@ testReadSignalsGetQueryStringAndUtf8
 		parser: [ :json | json ].
 	self assert: decoded = expectedUtf8! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testReadSignalsGlobalParserHookAndErrors
 	| previous result |
 	previous := Datastar jsonParser.
@@ -427,7 +427,7 @@ testReadSignalsGlobalParserHookAndErrors
 				self error: 'invalid json' ] ] raise: Error
 	] ensure: [ Datastar jsonParser: previous ]! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testReadSignalsInvalidPercentAndUtf8Errors
 	| passthrough |
 	passthrough := [ :json | json ].
@@ -446,7 +446,7 @@ testReadSignalsInvalidPercentAndUtf8Errors
 		self should: [
 			Datastar readSignalsForMethod: 'GET' query: badQuery body: nil parser: passthrough ] raise: Error ]! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testReadSignalsMissingOrEmptyReturnsEmptyDictionary
 	| passthrough result |
 	passthrough := [ :json | self error: 'parser should not run on empty input' ].
@@ -461,7 +461,7 @@ testReadSignalsMissingOrEmptyReturnsEmptyDictionary
 	result := Datastar readSignalsForMethod: 'POST' query: nil body: '' parser: passthrough.
 	self assert: result isEmpty! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testReadSignalsPostPutPatchBody
 	#('POST' 'PUT' 'PATCH') do: [ :method |
 		| actual |
@@ -472,7 +472,7 @@ testReadSignalsPostPutPatchBody
 			parser: [ :json | json ].
 		self assert: actual = '{"one":1}' ]! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testRejectsNewlineInjectionInFields
 	| ds |
 	ds := Datastar on: (WriteStream on: String new).
@@ -494,7 +494,7 @@ testRejectsNewlineInjectionInFields
 		self should: [
 			ds executeScript: 'x()' options: (Dictionary new at: #attributes put: (Dictionary new at: 'data-a' put: 'ok' , eol; yourself); yourself) ] raise: Error ]! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testRemoveElementsAllOptions
 	| actual expected |
 	actual := Datastar streamContents: [ :ds |
@@ -512,7 +512,7 @@ testRemoveElementsAllOptions
 		'data: useViewTransition true').
 	self assert: actual = expected! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testRemoveElementsDefaults
 	| actual expected |
 	actual := Datastar streamContents: [ :ds |
@@ -523,7 +523,7 @@ testRemoveElementsDefaults
 		'data: mode remove').
 	self assert: actual = expected! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testRemoveElementsRequiresSelector
 	| ds |
 	ds := Datastar on: (WriteStream on: String new).
@@ -531,7 +531,7 @@ testRemoveElementsRequiresSelector
 	self should: [ ds removeElements: '' ] raise: Error.
 	self should: [ ds removeElements: 123 ] raise: Error! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testSseHeadersAndStreamContents
 	| headers http11 |
 	headers := Datastar sseHeaders.
@@ -544,7 +544,7 @@ testSseHeadersAndStreamContents
 	self assert: (http11 at: 'Content-Type') = 'text/event-stream'.
 	self assert: (http11 at: 'Connection') = 'keep-alive'! !
 
-!DatastarTest methodsFor: 'tests' stamp: 'datastar-smalltalk'!
+!DatastarTest methodsFor: 'tests' stamp: 'DS 1/1/2026 00:00'!
 testValidationErrors
 	| ds |
 	ds := Datastar on: (WriteStream on: String new).
