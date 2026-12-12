@@ -9,6 +9,7 @@ import json
 import re
 import shutil
 import sys
+import uuid
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -309,9 +310,10 @@ def write_filetree_package(root: Path, pkg_name: str, classes: list[ClassDef]) -
     (meta_dir / "package").write_text(f"(name '{pkg_name}')\n", encoding="utf-8")
     (meta_dir / "categories.st").write_text(f"SystemOrganization addCategory: {cat_sym}!\n", encoding="utf-8")
     (meta_dir / "initializers.st").write_text("", encoding="utf-8")
+    pkg_uuid = str(uuid.uuid5(uuid.NAMESPACE_DNS, f"datastar-smalltalk:{pkg_name}"))
     (meta_dir / "version").write_text(
         f"(name '{pkg_name}-DS.1' message 'Generated from canonical Tonel' "
-        "id '00000000-0000-0000-0000-000000000001' date '1 January 2026' "
+        f"id '{pkg_uuid}' date '1 January 2026' "
         "time '12:00:00 am' author 'DS' ancestors () stepChildren ())\n",
         encoding="utf-8",
     )
