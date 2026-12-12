@@ -6,6 +6,8 @@
 
 Portable Smalltalk SDK for [Datastar](https://data-star.dev/) v1, built around a transport-agnostic pure ANSI Smalltalk core (`Datastar`) and generated dialect packages from one canonical Tonel source.
 
+Live example: [starmaster.wedow.dev](https://starmaster.wedow.dev/) (Smalltalk port of [StarMaster](https://github.com/aerojeyenth/StarMaster) / [NextFaster](https://github.com/ethanniser/NextFaster)).
+
 ## Features
 
 - Full Datastar v1 SSE wire encoding (`patchElements`, `patchSignals`, `removeElements`, `executeScript`) with `eventId`, `retryDuration`, `selector`, all 8 `mode` values (`outer`, `inner`, `replace`, `prepend`, `append`, `before`, `after`, `remove`), `useViewTransition`, `viewTransitionSelector`, `namespace` (`html`, `svg`, `mathml`), and `onlyIfMissing`.
