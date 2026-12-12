@@ -1,0 +1,6 @@
+.ansi-test-store/
+.cuis-test/
+UserChanges/
+__pycache__/
+*.pyc
+.smalltalkCI-*/
